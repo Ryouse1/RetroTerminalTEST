@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>1984 Retro Linux</title>
+
+<style>
+/* 全体 */
+html, body {
+  margin: 0;
+  background: black;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 外枠（端末サイズ固定） */
+.terminal-frame {
+  width: 80ch;
+  height: 25em;
+  background: black;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #003300;
+  box-shadow: 0 0 20px #00ff66;
+}
+
+/* iframe（実Linux） */
+.terminal-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+
+  /* 緑文字化 */
+  filter: hue-rotate(90deg) saturate(2) brightness(1.1);
+
+  /* ドット感 */
+  image-rendering: pixelated;
+}
+
+/* スキャンライン（CRT） */
+.terminal-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.2),
+    rgba(0,0,0,0.2) 1px,
+    rgba(0,0,0,0) 2px
+  );
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal-frame">
+  <!-- 実Linux（JSLinux） -->
+  <iframe src="https://bellard.org/jslinux/vm.html"></iframe>
+</div>
+
+</body>
+</html>
